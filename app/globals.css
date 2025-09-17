@@ -1,0 +1,217 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Updated color scheme to retro computing theme with green phosphor and amber accents */
+:root {
+  --background: #000000; /* Deep Black for main background */
+  --foreground: #00ff00; /* Green Phosphor for text */
+  --card: #1c1c1c; /* Dark Gray for card backgrounds */
+  --card-foreground: #00ff00; /* Green Phosphor for card text */
+  --popover: #1c1c1c; /* Dark Gray for popovers */
+  --popover-foreground: #ffffff; /* Bright White for popover text */
+  --primary: #00ff00; /* Green Phosphor for call-to-action buttons */
+  --primary-foreground: #000000; /* Deep Black for button text */
+  --secondary: #ffcc00; /* Amber for accents */
+  --secondary-foreground: #000000; /* Deep Black for secondary text */
+  --muted: #4b5563; /* Neutral muted color */
+  --muted-foreground: #ffffff; /* Bright White for muted text */
+  --accent: #ffcc00; /* Amber for highlights */
+  --accent-foreground: #000000; /* Deep Black for accent text */
+  --destructive: #ff0000; /* Red for destructive actions */
+  --destructive-foreground: #ffffff; /* Bright White for destructive text */
+  --border: #4b5563; /* Neutral border color */
+  --input: #1c1c1c; /* Dark Gray for input fields */
+  --ring: #00ff00; /* Green Phosphor for focus ring */
+  --chart-1: #00ff00; /* Green Phosphor for charts */
+  --chart-2: #ffcc00; /* Amber for secondary charts */
+  --chart-3: #ffffff; /* Bright White for third chart color */
+  --chart-4: #4b5563; /* Neutral for fourth chart color */
+  --chart-5: #000000; /* Deep Black for fifth chart color */
+  --radius: 0rem; /* Sharp corners for a retro feel */
+  --sidebar: #1c1c1c; /* Dark Gray for sidebar */
+  --sidebar-foreground: #00ff00; /* Green Phosphor for sidebar text */
+  --sidebar-primary: #000000; /* Deep Black for primary sidebar background */
+  --sidebar-primary-foreground: #ffffff; /* Bright White for primary sidebar text */
+  --sidebar-accent: #ffcc00; /* Amber for sidebar accents */
+  --sidebar-accent-foreground: #000000; /* Deep Black for sidebar accent text */
+  --sidebar-border: #4b5563; /* Neutral sidebar border color */
+  --sidebar-ring: #00ff00; /* Green Phosphor for sidebar focus ring */
+}
+
+/* Dark mode uses same retro colors for consistency */
+.dark {
+  --background: #000000;
+  --foreground: #00ff00;
+  --card: #1c1c1c;
+  --card-foreground: #00ff00;
+  --popover: #1c1c1c;
+  --popover-foreground: #ffffff;
+  --primary: #00ff00;
+  --primary-foreground: #000000;
+  --secondary: #ffcc00;
+  --secondary-foreground: #000000;
+  --muted: #4b5563;
+  --muted-foreground: #ffffff;
+  --accent: #ffcc00;
+  --accent-foreground: #000000;
+  --destructive: #ff0000;
+  --destructive-foreground: #ffffff;
+  --border: #4b5563;
+  --input: #1c1c1c;
+  --ring: #00ff00;
+  --chart-1: #00ff00;
+  --chart-2: #ffcc00;
+  --chart-3: #ffffff;
+  --chart-4: #4b5563;
+  --chart-5: #000000;
+  --sidebar: #1c1c1c;
+  --sidebar-foreground: #00ff00;
+  --sidebar-primary: #000000;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ffcc00;
+  --sidebar-accent-foreground: #000000;
+  --sidebar-border: #4b5563;
+  --sidebar-ring: #00ff00;
+}
+
+/* Updated font configuration to use monospace for retro terminal feel */
+@theme inline {
+  --font-sans: var(--font-geist-mono); /* Use monospace as primary font */
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-mono;
+  }
+}
+
+/* Added retro terminal effects and animations */
+@layer utilities {
+  .terminal-glow {
+    text-shadow: 0 0 5px currentColor, 0 0 10px currentColor, 0 0 15px currentColor;
+  }
+
+  .terminal-border {
+    border: 2px solid #4b5563;
+    box-shadow: inset 0 0 10px rgba(0, 255, 0, 0.1);
+  }
+
+  .terminal-button {
+    border: 2px solid #00ff00;
+    background: #000000;
+    color: #00ff00;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.2s ease;
+  }
+
+  .terminal-button:hover {
+    background: #00ff00;
+    color: #000000;
+    box-shadow: 0 0 20px #00ff00;
+  }
+
+  .terminal-input {
+    border: 2px solid #4b5563;
+    background: #1c1c1c;
+    color: #00ff00;
+    font-family: "Courier New", monospace;
+  }
+
+  .terminal-input:focus {
+    border-color: #00ff00;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+  }
+
+  .scan-lines {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scan-lines::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 255, 0, 0.03) 2px,
+      rgba(0, 255, 0, 0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .crt-flicker {
+    animation: flicker 0.15s infinite linear;
+  }
+
+  @keyframes flicker {
+    0% {
+      opacity: 1;
+    }
+    98% {
+      opacity: 1;
+    }
+    99% {
+      opacity: 0.98;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  .ascii-art {
+    font-family: "Courier New", monospace;
+    font-size: 0.7rem;
+    line-height: 1;
+    color: #00ff00;
+    white-space: pre;
+  }
+}
